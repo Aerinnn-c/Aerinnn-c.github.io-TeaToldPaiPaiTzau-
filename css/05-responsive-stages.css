@@ -1,0 +1,309 @@
+/* 四階段導覽、最終手機版覆寫（優先檢查）。載入順序不可任意調換。 */
+#journey {
+  display: flex;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8px;
+  gap: 4px;
+  justify-content: center;
+}
+
+#journey button {
+  flex: 1;
+  padding: 9px 3px;
+  font-size: 12px;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  border-bottom: 2px solid #c8c4ac;
+  border-radius: 0;
+}
+
+#journey button[aria-current=step] {
+  border-color: #a35f47;
+  color: #a35f47;
+  font-weight: bold;
+}
+
+.intro {
+  max-width: 460px;
+  padding: 0 12px 22px;
+}
+
+.poster {
+  background: #eee6d6;
+  border: 0;
+  box-shadow: none;
+  min-height: 0;
+  padding: 0 20px 24px;
+}
+
+.awning {
+  display: flex;
+  margin: 0 -20px;
+  height: 78px;
+  overflow: hidden;
+}
+
+.awning i {
+  flex: 1;
+  background: #a35f47;
+  border-radius: 0 0 24px 24px;
+}
+
+.awning i:nth-child(even) {
+  background: #dec4b0;
+}
+
+.poster-title {
+  height: 245px;
+  margin: 22px 8px 0;
+  font-family: inherit;
+}
+
+.first-title {
+  font-size: 64px;
+  left: 6%;
+  top: 12%;
+}
+
+.first-title small {
+  font: 700 17px inherit;
+  font-size: 17px;
+}
+
+.second-title {
+  font-size: 43px;
+  right: 10%;
+  top: 40%;
+  bottom: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.second-title i {
+  font-style: normal;
+  display: block;
+}
+
+.second-title i:nth-child(2) {
+  transform: translateY(20px);
+}
+
+.second-title i:nth-child(3) {
+  transform: translateY(40px);
+}
+
+.poster-title #start {
+  position: absolute;
+  top: 65%;
+  left: 7%;
+  background: #52634b;
+  border: 0;
+  color: #fff7e8;
+  border-radius: 2px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.poster-title>.diamonds {
+  position: absolute;
+  top: 84%;
+  left: 7%;
+  color: #a35f47;
+}
+
+.poster-title .f1 {
+  left: 0;
+  top: 0;
+}
+
+.poster-title .f2 {
+  right: 0;
+  top: 18%;
+}
+
+.poster-title .f3 {
+  left: 50%;
+  bottom: 4%;
+}
+
+.poster-title .f4 {
+  right: 4%;
+  top: auto;
+  bottom: -8%;
+}
+
+.booth-area {
+  height: clamp(280px,85vw,370px);
+  margin: 0;
+}
+
+.booth-area #mascot img {
+  transform: scale(1.10);
+}
+
+#dialogue:empty {
+  display: none;
+}
+
+#dialogue {
+  font-size: 13px;
+  min-height: 0;
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+}
+
+.poster .peek {
+  max-width: 100px;
+}
+
+.rail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.railArrow {
+  flex: 0 0 28px;
+  padding: 4px 0;
+  font-size: 24px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+}
+
+.rail .row {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  flex-wrap: nowrap;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  scroll-snap-type: x proximity;
+}
+
+#stickers button,#doodles button {
+  flex: 0 0 94px !important;
+  width: 94px !important;
+  min-height: 103px;
+}
+
+#stickers img,#doodles img {
+  height: 70px !important;
+}
+
+#doodles button {
+  background: #d5dac2;
+}
+
+#doodles img {
+  background: #87947a;
+  border-radius: 5px;
+}
+
+.next {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.stageActions {
+  margin-top: 10px;
+}
+
+#status:empty {
+  display: none;
+}
+
+.tools {
+  width: 100%;
+  max-width: 100%;
+}
+
+.preview {
+  margin: 0 auto;
+}
+
+.stageActions button {
+  font-size: 14px;
+}
+
+@media (max-width:700px) {
+  #editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 6px 10px;
+    align-items: center;
+  }
+
+  #editor[hidden] {
+    display: none !important;
+  }
+
+  .preview {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    max-width: min(100%,calc(45dvh * .5625 + 16px));
+    padding: 6px;
+    background: #fffaf0;
+  }
+
+  .preview canvas {
+    max-height: 45dvh;
+    object-fit: contain;
+  }
+
+  .preview small {
+    font-size: 11px;
+    margin: 3px 0;
+  }
+
+  .tools {
+    padding: 8px;
+  }
+
+  .tool summary,.subtool summary {
+    padding: 7px 6px;
+    min-height: 40px;
+  }
+
+  .railArrow {
+    flex-basis: 22px;
+  }
+
+  .rail .row {
+    gap: 6px;
+  }
+
+  .poster-title {
+    height: 210px;
+  }
+
+  .first-title {
+    font-size: 52px;
+  }
+
+  .second-title {
+    font-size: 34px;
+  }
+
+  .awning {
+    height: 62px;
+  }
+
+  .booth-area {
+    height: clamp(240px,76vw,330px);
+  }
+
+  footer {
+    padding: 16px 10px;
+    font-size: 12px;
+  }
+
+}
+

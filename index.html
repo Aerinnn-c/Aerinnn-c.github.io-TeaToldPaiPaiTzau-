@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>皂伙拍拍皂 | 新芳春茶行 晶瑩TeaTold手作&amp;走讀體驗活動</title>
+  <link rel="stylesheet" href="css/01-base.css">
+  <link rel="stylesheet" href="css/02-brand.css">
+  <link rel="stylesheet" href="css/03-font-header.css">
+  <link rel="stylesheet" href="css/04-sticker-controls.css">
+  <link rel="stylesheet" href="css/05-responsive-stages.css">
+</head>
+<body>
+  <!-- 頁首與流程導覽 -->
+  <header><img id="logo" alt="晶瑩 TeaTold 標準字"><svg class="wave" preserveAspectRatio="none" viewBox="0 0 1440 30" aria-hidden="true"><path d="M0 0 Q30 30 60 0 T120 0" fill="none"/></svg>
+  </header>
+  <nav id="journey" aria-label="操作步驟"><button data-step="0">首頁</button>
+    <button data-step="1">相框・拍照</button>
+    <button data-step="2">貼紙裝飾</button>
+    <button data-step="3">沖印</button>
+  </nav>
+  <!-- 首頁主視覺 -->
+  <section id="intro" class="intro">
+    <div class="poster">
+      <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="poster-title"><img class="flower f1" data-art="flower" alt=""><span class="first-title">皂伙<small>(tsò-hué)</small></span><span class="second-title"><i>拍</i><i>拍</i><i>皂</i></span><img class="flower f2" data-art="flower" alt=""><img class="flower f3" data-art="flower" alt=""><img class="flower f4" data-art="flower" alt=""><button id="start" class="primary">拍皂Time!  →</button><span class="diamonds">◆◆◆◆</span>
+      </div>
+      <div class="booth-area"><button id="mascot" aria-label="點茶啵互動"><img id="introChabo" alt="茶啵打開拍貼機布簾"></button>
+      </div>
+      <p id="dialogue" aria-live="polite"></p><img id="peek" class="peek" alt="茶啵探頭" hidden>
+    </div>
+  </section>
+  <!-- 共用畫布與編輯工具 -->
+  <main id="editor" hidden>
+    <section class="panel preview">
+      <canvas id="c" width="1080" height="1920">
+      </canvas><small>拖曳移動，雙指可縮放照片與貼紙。</small>
+    </section>
+    <section class="panel tools">
+      <!-- 步驟 1：相框與照片 -->
+      <div id="photoStage">
+        <details class="tool">
+          <summary>01 選擇相框</summary>
+          <div class="row" id="frames"><button data-f="0">相框 01</button>
+            <button data-f="1">相框 02</button>
+          </div>
+        </details>
+        <details class="tool">
+          <summary>02 放入照片</summary>
+          <div class="row" id="slots"><button data-i="0">第一格</button>
+            <button data-i="1">第二格</button>
+            <button data-i="2">第三格</button>
+          </div><input id="file" type="file" accept="image/*" hidden>
+          <div class="row"><button id="upload" class="primary">上傳／更換照片</button>
+            <button id="camera">即時拍照</button>
+            <button id="sample" hidden aria-hidden="true">示範</button>
+            <button id="removePhoto">刪除照片</button>
+          </div>
+          <label>照片縮放 <input id="zoom" type="range" min="1" max="3" step=".01" value="1">
+          </label>
+          <label>照片濾鏡 <select id="filter"><option value="none">原色</option><option value="sepia(.55) saturate(.8)">復古</option><option value="grayscale(1)">黑白</option></select>
+          </label>
+        </details><button id="nextDecor" class="primary next">下一步：貼紙裝飾 →</button>
+      </div>
+      <!-- 步驟 2：貼紙與文字 -->
+      <div id="decorStage" hidden>
+        <details class="tool" id="decorTools">
+          <summary>03 貼紙拼貼</summary>
+          <details class="subtool" id="stickerTools">
+            <summary>茶啵與裝飾貼紙</summary>
+            <div class="rail"><button class="railArrow" data-rail="stickers" data-dir="-1" aria-label="往左瀏覽">‹</button>
+              <div class="row" id="stickers" tabindex="0" aria-label="左右滑動選擇貼紙">
+              </div><button class="railArrow" data-rail="stickers" data-dir="1" aria-label="往右瀏覽">›</button>
+            </div>
+          </details>
+          <details class="subtool">
+            <summary>塗鴉框框</summary>
+            <div class="rail"><button class="railArrow" data-rail="doodles" data-dir="-1" aria-label="往左瀏覽">‹</button>
+              <div class="row" id="doodles" tabindex="0" aria-label="左右滑動選擇貼紙">
+              </div><button class="railArrow" data-rail="doodles" data-dir="1" aria-label="往右瀏覽">›</button>
+            </div>
+          </details>
+          <details class="subtool">
+            <summary>文字拼貼</summary>
+            <label>自訂文字 <input id="words" type="text" maxlength="30" placeholder="把被茶香喚起的回憶寫下來…">
+            </label><button id="addText">加入文字貼紙</button>
+          </details>
+          <details class="subtool" id="adjust">
+            <summary>選取物件調整</summary>
+            <label>貼紙大小 <input id="size" type="range" min=".4" max="4" step=".05" value="1">
+            </label>
+            <label>貼紙旋轉 <input id="rotation" type="range" min="-180" max="180" value="0">
+            </label>
+            <div class="row"><button id="deleteSticker">刪除選取貼紙</button>
+              <button id="front">移到最上層</button>
+            </div>
+          </details>
+        </details>
+        <div class="row stageActions"><button id="backPhoto">← 相框・拍照</button>
+          <button id="nextPrint" class="primary">下一步：沖印 →</button>
+        </div>
+      </div>
+      <!-- 步驟 3：沖印 -->
+      <div id="finishStage" hidden>
+        <details class="tool">
+          <summary>04 沖印與收藏</summary>
+          <div class="row"><button class="primary" id="print">開始沖印</button>
+            <button id="save">下載 PNG</button>
+          </div><button id="reset">重新開始</button>
+        </details>
+        <div class="row"><button id="backDecor">← 貼紙裝飾</button>
+        </div>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <!-- 頁尾 -->
+  <footer><span>新芳春茶行 | 晶瑩 TeaTold</span><small>皂伙拍拍皂</small><button id="footerHome" hidden aria-hidden="true"></button>
+  </footer>
+  <!-- 使用注意事項 -->
+  <dialog id="noticeDialog">
+    <div class="camhead"><b>使用注意事項</b><button id="noticeClose">關閉</button>
+    </div><ul class="noticeList"><li>請依序放入三張照片，放完一張會自動切到下一格。</li><li>拖曳可移動照片或貼紙，雙指可直接縮放。</li><li>刪除或重設前會再次確認，避免誤觸。</li><li>建議最後再進行沖印與下載。</li></ul>
+    <div class="row"><button id="noticeOk" class="primary">開始編輯</button>
+    </div>
+  </dialog>
+  <!-- 相機視窗 -->
+  <dialog id="cameraDialog">
+    <div class="camhead"><b>茶啵照相館</b><button id="camClose">關閉</button>
+    </div>
+    <p id="camStatus" role="status">正在開啟相機…</p>
+    <video id="video" autoplay playsinline muted>
+    </video>
+    <div class="row"><button id="flip">切換鏡頭</button>
+      <button id="capture" class="primary" disabled>拍攝照片</button>
+      <button id="nativeCam">手機相機備案</button>
+    </div><input type="file" id="nativeFile" accept="image/*" capture="environment" hidden>
+  </dialog>
+  <!-- 沖印動畫及下載 -->
+  <div id="printer">
+    <div class="printDecor" aria-hidden="true"><img data-art="IMG_3045"><img data-art="flower"><img data-art="IMG_3044">
+    </div>
+    <div class="machine"><img data-art="IMG_3026" class="printChabo" alt="茶啵"><b>茶香沖印機</b><small>TEATOLD PHOTO LAB <i></i></small>
+      <div class="slot">
+      </div>
+    </div>
+    <p id="printStatus" aria-live="polite">茶啵正在沖印你的照片…</p>
+    <div class="paper"><img id="result">
+    </div>
+    <div class="row"><button id="save2">下載成品</button>
+      <button id="close">返回編輯</button>
+    </div>
+  </div>
+  <!-- JS 依序載入，共用狀態由 01-config.js 管理 -->
+  <script src="js/01-config.js"></script>
+  <script src="js/02-canvas.js"></script>
+  <script src="js/03-photos.js"></script>
+  <script src="js/04-stickers.js"></script>
+  <script src="js/05-gestures.js"></script>
+  <script src="js/06-export.js"></script>
+  <script src="js/07-assets.js"></script>
+  <script src="js/08-navigation.js"></script>
+  <script src="js/09-camera.js"></script>
+  <script src="js/10-events.js"></script>
+</body>
+</html>
