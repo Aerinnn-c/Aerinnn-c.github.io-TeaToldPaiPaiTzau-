@@ -26,6 +26,43 @@ function rounded(x, y, w, h, r) {
     ctx.roundRect(x, y, w, h, r);
 }
 
+// 手機相容濾鏡：直接處理像素，不依賴 CanvasRenderingContext2D.filter。
+// 每張照片快取目前的濾鏡結果，拖曳時不重複計算；原圖不變。
+const photoFilterCache = new WeakMap();
+function filteredPhoto(p) {
+    const mode = p.filter;
+    if (!mode || mode === 'none') return p.img;
+    if (mode !== 'grayscale(1)' && mode !== 'sepia(.55) saturate(.8)') return p.img;
+    const cached = photoFilterCache.get(p.img);
+    if (cached && cached.mode === mode) return cached.canvas;
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 2560 / Math.max(p.img.width, p.img.height));
+    canvas.width = Math.max(1, Math.round(p.img.width * scale));
+    canvas.height = Math.max(1, Math.round(p.img.height * scale));
+    const g = canvas.getContext('2d');
+    g.drawImage(p.img, 0, 0, canvas.width, canvas.height);
+    const pixels = g.getImageData(0, 0, canvas.width, canvas.height);
+    const d = pixels.data;
+    for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], green = d[i + 1], b = d[i + 2];
+        if (mode === 'grayscale(1)') {
+            const y = .2126 * r + .7152 * green + .0722 * b;
+            d[i] = d[i + 1] = d[i + 2] = y;
+        } else {
+            const rr = Math.min(255, .45*r + .55*(.393*r + .769*green + .189*b));
+            const gg = Math.min(255, .45*green + .55*(.349*r + .686*green + .168*b));
+            const bb = Math.min(255, .45*b + .55*(.272*r + .534*green + .131*b));
+            const y = .213*rr + .715*gg + .072*bb;
+            d[i] = .8*rr + .2*y;
+            d[i+1] = .8*gg + .2*y;
+            d[i+2] = .8*bb + .2*y;
+        }
+    }
+    g.putImageData(pixels, 0, 0);
+    photoFilterCache.set(p.img, {mode, canvas});
+    return canvas;
+}
+
 // 繪製順序：照片 → 相框 → 貼紙／文字 → 選取框。
 function draw(clean = false) {
     ctx.fillStyle = '#fff';
@@ -45,9 +82,7 @@ function draw(clean = false) {
         if (p) {
             clamp(p, b);
             let k = Math.max(b.w / p.img.width, b.h / p.img.height) * p.z, w = p.img.width * k, h = p.img.height * k;
-            ctx.filter = p.filter;
-            ctx.drawImage(p.img, -w / 2 + p.x, -h / 2 + p.y, w, h);
-            ctx.filter = 'none';
+            ctx.drawImage(filteredPhoto(p), -w / 2 + p.x, -h / 2 + p.y, w, h);
         }
         else if (!clean) {
             ctx.fillStyle = '#53634b';
